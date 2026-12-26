@@ -16,18 +16,23 @@ Guía de trabajo, verificación obligatoria y buenas prácticas para cualquier a
 **Antes de levantar el servidor de desarrollo (`bun run dev`), previsualizar (`bun run preview`) o finalizar una tarea**, se deben ejecutar y pasar en verde las herramientas de **Oxc** y **TypeScript**:
 
 1. **Formato (Oxc Formatter)**:
+
    ```bash
    bunx oxfmt --check .
    ```
-   *(Si hay diferencias de formato, aplicar con `bunx oxfmt .` y volver a verificar.)*
+
+   _(Si hay diferencias de formato, aplicar con `bunx oxfmt .` y volver a verificar.)_
 
 2. **Linter (Oxc Linter)**:
+
    ```bash
    bun run lint
    ```
-   *(Equivalente a `bunx oxlint`; debe terminar sin errores.)*
+
+   _(Equivalente a `bunx oxlint`; debe terminar sin errores.)_
 
 3. **Type-check de TypeScript**:
+
    ```bash
    bunx tsc -b
    ```
@@ -72,15 +77,15 @@ Mantener una separación clara por capas/responsabilidades (ya sea globalmente e
 ## 3. Buenas prácticas de TypeScript y React
 
 - **Tipado estricto**:
-  - Evitar `any`. Usar tipos explícitos o `unknown` con *type narrowing*.
+  - Evitar `any`. Usar tipos explícitos o `unknown` con _type narrowing_.
   - Usar `import type` para importar solo tipos (`verbatimModuleSyntax: true`).
-  - Respetar `erasableSyntaxOnly: true`: no usar `enum` de TypeScript ni *parameter properties* en constructores; preferir `as const` / uniones literales.
+  - Respetar `erasableSyntaxOnly: true`: no usar `enum` de TypeScript ni _parameter properties_ en constructores; preferir `as const` / uniones literales.
   - No dejar imports, variables o parámetros sin usar (`noUnusedLocals`, `noUnusedParameters`).
 - **React & React Compiler**:
   - Respetar estrictamente las Reglas de los Hooks (`react/rules-of-hooks`).
   - No mutar props ni estado directamente; tratar datos de render como inmutables.
   - Exportar solo componentes (o constantes permitidas) desde archivos de componentes para no romper HMR (`react/only-export-components`).
 - **Código limpio y mantenible**:
-  - Aplicar *early returns* y mantener anidamiento superficial.
+  - Aplicar _early returns_ y mantener anidamiento superficial.
   - No duplicar lógica: extraer helpers reutilizables cuando un patrón se repita.
   - No introducir dependencias nuevas sin necesidad real.
