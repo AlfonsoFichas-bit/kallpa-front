@@ -1,35 +1,49 @@
-# React + TypeScript + Vite
+# Kallpa Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interfaz web de **Kallpa** construida con React 19, TypeScript, Vite y Tailwind CSS.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [Bun](https://bun.sh/) instalado.
+- API de Kallpa en ejecución (por defecto en `http://localhost:8080`).
 
-## React Compiler
+## Cómo empezar
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+1. **Instalar dependencias**
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+   ```bash
+   bun install
+   ```
 
-## Expanding the Oxlint configuration
+2. **Configurar variables de entorno** _(opcional si la API corre en `http://localhost:8080`)_
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+   Edita `VITE_API_BASE_URL` en `.env.local` si tu backend usa otra URL.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+3. **Iniciar el servidor de desarrollo**
+
+   ```bash
+   bun run dev
+   ```
+
+   Abre la URL que muestre la terminal (por defecto `http://localhost:5173`).
+
+## Scripts útiles
+
+| Comando                | Descripción                                               |
+| ---------------------- | --------------------------------------------------------- |
+| `bun run dev`          | Levanta el servidor de desarrollo                         |
+| `bun run build`        | Verifica tipos y genera el build de producción en `dist/` |
+| `bun run preview`      | Previsualiza el build de producción localmente            |
+| `bun run lint`         | Ejecuta el linter (`oxlint`)                              |
+| `bunx tsc -b`          | Verifica los tipos de TypeScript                          |
+| `bunx oxfmt --check .` | Revisa el formato del código                              |
+| `bunx oxfmt .`         | Formatea el código automáticamente                        |
+
+## Documentación
+
+- Contratos de la API: [`docs/API.md`](docs/API.md)
+- Convenciones y verificaciones del proyecto: [`AGENTS.md`](AGENTS.md)
